@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'uz.ijara.daftar'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'uz.ijara.daftar'
+        minSdk 26
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer)
+        versionName '1.1'
+    }
+    signingConfigs {
+        // Kalit doim bir xil: yangi APK eskisining ustiga o'rnatiladi, ma'lumot saqlanadi
+        ijara { storeFile file('ijara.keystore'); storePassword 'ijara2026'; keyAlias 'ijara'; keyPassword 'ijara2026' }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.ijara } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false; abortOnError false }
+}

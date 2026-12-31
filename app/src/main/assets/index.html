@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Ijara daftari</title>
+<meta name="claude:search" content="Qurilish buyumlari va idish-tovoqni ijaraga beruvchilar uchun daftar: ombor, ijaraga berish, qaytarib olish, jarima, qarz, bron, rasm, PIN kod, SMS eslatma va foyda hisoboti. Sariq sarlavhali, telefonga mos dastur. Equipment rental ledger, inventory and debt tracker in Uzbek.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--y:#ffc61a;--ink:#1c1a15;--mut:#66614f;--line:#dedacc;--red:#a32a12;--steel:#4b5a61;--soft:#f5f3ec;--ok:#24603a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:16px/1.45 Roboto,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:26px;line-height:1.1}h2{font-size:19px;margin:26px 0 8px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:8px 14px;font-weight:600}
+:focus-visible{outline:3px solid var(--steel);outline-offset:1px}
+.main{background:var(--ink);color:#fff}.yel{background:var(--y)}.bad{color:var(--red)}.good{color:var(--ok)}.mut{color:var(--mut);font-size:14px}
+.top{background:var(--y);position:sticky;top:0;z-index:3}
+.top>div,main,nav>div{max-width:640px;margin:auto;padding-inline:16px}
+.top>div{display:flex;align-items:center;gap:10px;min-height:64px;padding-block:8px}.top h1{flex:1;overflow-wrap:anywhere}
+.top button{background:transparent;padding:8px;min-width:44px;display:grid;place-items:center}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{padding-block:14px 120px}
+nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);z-index:3}
+nav>div{display:grid;grid-template-columns:repeat(5,1fr);padding-inline:4px}
+nav button{background:none;display:grid;place-items:center;gap:2px;font-size:13px;font-weight:500;padding:7px 0;border-radius:0;color:var(--mut)}
+nav .on{color:var(--ink);font-weight:700;box-shadow:inset 0 3px var(--ink)}nav .give{background:var(--y);color:var(--ink);font-weight:700}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.row>.fix{flex:none}.sp{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.sp>:last-child{text-align:right}
+.list>*{border-bottom:1px solid var(--line);padding:13px 0}.list>button{display:block;width:100%;text-align:left;background:none;border-radius:0;font-weight:400}
+.big{font-size:20px;font-weight:700;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button{padding:6px 12px;font-weight:500}.chips .on{background:var(--ink);color:#fff}
+label{display:block;margin-top:14px;font-weight:600;font-size:15px}label small{font-weight:400;color:var(--mut)}
+input:not([type=checkbox]):not([type=file]),select,textarea{display:block;width:100%;min-height:48px;margin-top:5px;padding:10px 12px;border:1.5px solid #a9a491;border-radius:8px;background:#fff;font-weight:400;font-size:16px}
+label.ck{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:8px;padding:6px 0}.ck input{width:26px;height:26px;flex:none;accent-color:var(--ink);margin:0}
+.sub{padding:0 0 12px 38px}
+.bar{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--line);margin:8px 0 6px}.bar i{display:block}
+.h{background:var(--steel)}.r{background:var(--y)}.b{background:repeating-linear-gradient(45deg,var(--red) 0 4px,#d98a78 4px 7px)}
+.key{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:14px}.key b{font-size:16px}.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
+.tot{background:var(--ink);color:#fff;border-radius:10px;padding:14px 16px;margin:18px 0}.tot .big{font-size:26px}.tot .mut{color:#cfc9b6}
+.pick{padding:10px 0;border-bottom:1px solid var(--line)}.step{display:flex;flex:none;gap:4px}.step input:not([type=checkbox]):not([type=file]){width:62px;text-align:center;margin:0;padding:6px}.step button{width:44px;padding:0;font-size:22px}
+.pick .pr{display:none}.pick.on .pr{display:block}.pick.on{background:linear-gradient(90deg,#fff5d1,#fff5d1)}
+.foot{margin-top:22px;display:grid;gap:10px}.foot button{min-height:54px;font-size:17px}
+.note{background:var(--soft);padding:12px 14px;border-radius:8px;font-size:15px;margin:12px 0}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--y);white-space:nowrap}.tag.late{background:var(--red);color:#fff}.tag.off{background:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:right;font-weight:600;color:var(--mut);font-size:13px;vertical-align:bottom}td{text-align:right;border-top:1px solid var(--line)}th,td{padding:9px 0 9px 8px}th:first-child,td:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere}
+#ask{position:fixed;inset:0;background:#1c1a15aa;z-index:9;display:none;place-items:center;padding:20px}#ask>div{background:#fff;border-radius:12px;padding:20px;max-width:400px;width:100%}
+#toast{position:fixed;left:16px;right:16px;bottom:90px;max-width:480px;margin:auto;background:var(--ink);color:#fff;padding:13px 16px;border-radius:8px;z-index:10;display:none}
+#print{display:none}
+@media print{body>*{display:none!important}#print{display:block!important;font-size:12pt}#print table{font-size:11pt}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.ph button{padding:0;background:var(--soft);aspect-ratio:1;overflow:hidden;position:relative}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph span{position:absolute;inset:auto 0 0;background:#1c1a15c0;color:#fff;font-size:13px;padding:3px}
+label.cam{display:grid;place-items:center;text-align:center;min-height:54px;background:var(--soft);border-radius:8px;margin:0;padding:8px;cursor:pointer}label.cam input{position:absolute;opacity:0;width:1px;height:1px}
+#view,#lock{position:fixed;inset:0;display:none;z-index:8}#view{background:#000;color:#fff;grid-template-rows:auto minmax(0,1fr) auto;padding:12px}#view img{width:100%;height:100%;object-fit:contain}#view button{color:var(--ink)}
+#lock{background:var(--y);z-index:20;place-items:center;align-content:center;gap:22px;text-align:center}#dots{display:flex;gap:16px;justify-content:center;margin-top:16px}#dots i{width:18px;height:18px;border:2.5px solid var(--ink);border-radius:50%}#dots .f{background:var(--ink)}.pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px;justify-content:center}.pad button{height:64px;font-size:26px;background:#fff}
+</style></head><body>
+<div class="top"><div id="top"></div></div><main id="main"></main><nav id="nav"></nav>
+<div id="ask" role="dialog" aria-modal="true"></div><div id="toast" role="status"></div><div id="print"></div><div id="view"></div><div id="lock"></div>
+<datalist id="cl"></datalist>
+<script src="firebase-config.js"></script>
+<script>
+'use strict';
+/* ---------- Saqlash ---------- */
+const N=window.N||null, KEY='ijara-daftari', DAY=864e5;
+const empty=()=>({v:1,items:[],rentals:[],bookings:[],set:{shop:'',tel:'',time:'09:00',first:true,mode:'kun',fri:false,tpl:"{ism}, sizda ijarada: {buyum}. {sana} holatiga qarzingiz {qarz} so'm. {dokon} {tel}"}});
+let S,broken=false,dev={sms:true};
+const devSave=()=>{const s=JSON.stringify(dev);try{N?N.devSave(s):localStorage.setItem(KEY+'-tel',s)}catch(e){}};
+const $=i=>document.getElementById(i), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=s=>+String(s??'').replace(/\D/g,'')||0;
+const fm=n=>(n<0?'−':'')+String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
+const p2=n=>String(n).padStart(2,'0');
+const ds=t=>{const d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const dl=t=>{const d=new Date(t);return ds(t)+'T'+p2(d.getHours())+':'+p2(d.getMinutes())};
+const uz=s=>s.split('-').reverse().join('.');
+const dt=t=>uz(ds(t))+' '+dl(t).slice(11);
+const dnS=s=>{const[a,b,c]=s.split('-');return Date.UTC(a,b-1,c)/DAY};
+const dn=t=>dnS(ds(t));
+const at0=(s,h)=>new Date(s+'T'+(h||'00:00')).getTime();
+const addD=(s,n)=>new Date((dnS(s)+n)*DAY).toISOString().slice(0,10);
+const phone=s=>{const d=String(s).replace(/\D/g,'');return d.length==9?'+998'+d:d.length==12&&d.startsWith('998')?'+'+d:d?(String(s).trim()[0]=='+'?'+':'')+d:''};
+const WD=['Yak','Du','Se','Chor','Pay','Juma','Shan'];
+function parse(s){try{const o=JSON.parse(s);if(!Array.isArray(o.items)||!Array.isArray(o.rentals))return null;o.set={...empty().set,...o.set};o.bookings??=[];return o}catch(e){return null}}
+function load(){
+  let raw='';try{raw=N?N.load():localStorage.getItem(KEY)}catch(e){}
+  S=raw&&parse(raw);
+  if(!S&&raw&&N){S=parse(N.loadBak());if(!S)broken=true}
+  if(!S)S=N?empty():sample();
+  try{dev={sms:true,...JSON.parse((N?N.devLoad():localStorage.getItem(KEY+'-tel'))||'{}')}}catch(e){}
+  if(!raw||broken)dev.base={}; // bo'sh daftar bulutdagini o'chirib yubormasin, aksincha undan tiklansin
+  if(broken&&dev.cloud)broken=false;
+}
+function save(){
+  if(broken)return toast("Eski ma'lumot o'qilmadi, shuning uchun ustidan yozilmadi. Zaxiradan tiklang.");
+  const s=JSON.stringify(S);let ok=true;
+  try{if(N)ok=N.save(s);else localStorage.setItem(KEY,s)}catch(e){ok=!N}
+  if(!ok)toast("Saqlanmadi! Telefon xotirasini tekshiring.");
+  if(dev.cloud){dev.dirty=true;devSave()}
+  sendPlan();sync();
+}
+const sendPlan=()=>{if(N&&!broken)N.setPlan(JSON.stringify(dev.sms?plan(60):[]))};
+/* ---------- Hisob ---------- */
+const isOff=(r,d)=>r.offW.includes((d+4)%7)||r.offD.some(x=>dnS(x)==d);
+function days(r,a,b){
+  if(b<a)return 0;let c=0;
+  if(r.mode=='soat'){const n=Math.max(1,Math.ceil((b-a)/DAY));for(let i=0;i<n;i++)if(!isOff(r,dn(a+i*DAY)))c++}
+  else for(let d=dn(a)+(r.first?0:1),e=dn(b);d<=e;d++)if(!isOff(r,d))c++;
+  return Math.max(1,c);
+}
+const back=(l,t=Infinity)=>l.rets.reduce((s,x)=>s+(x.at<=t?x.qty:0),0);
+const left=l=>l.qty-back(l);
+// Har bir to'plam: [soni, kuni, tugagan vaqti yoki null]
+function parts(r,l,t){const p=[];if(t<r.start)return p;for(const x of l.rets)if(x.at<=t)p.push([x.qty,days(r,r.start,x.at),x.at]);const q=l.qty-back(l,t);if(q>0)p.push([q,days(r,r.start,t),null]);return p}
+const lineSum=(r,l,t)=>parts(r,l,t).reduce((s,p)=>s+p[0]*p[1]*l.price,0);
+const add=(a,t)=>a.reduce((s,x)=>s+(x.at<=t?x.sum:0),0);
+function sum(r,t=Date.now()){const rent=r.lines.reduce((s,l)=>s+lineSum(r,l,t),0),fine=add(r.fines,t),disc=add(r.discs,t),paid=add(r.pays,t);return{rent,fine,disc,paid,total:rent+fine-disc,debt:rent+fine-disc-paid}}
+const open_=r=>r.lines.some(l=>left(l)>0);
+const late=r=>open_(r)&&r.due&&dn(Date.now())>dnS(r.due);
+const item=i=>S.items.find(x=>x.id==i);
+const iname=i=>item(i)?.name||"O'chirilgan buyum";
+function stock(it,skip){
+  const all=it.buys.reduce((s,b)=>s+b.qty,0);let bad=it.losses.reduce((s,b)=>s+b.qty,0),out=0;
+  for(const r of S.rentals)for(const l of r.lines)if(l.item==it.id){bad+=l.rets.reduce((s,x)=>s+(x.bad||0),0);if(r.id!=skip)out+=left(l)}
+  return{all,bad,out,ok:all-bad,home:all-bad-out};
+}
+const cost=it=>it.buys.reduce((s,b)=>s+b.qty*b.price,0);
+function itemInc(id,t){ // boshidan t gacha: ijara (chegirma ulushi ayrilgan) + jarima
+  let s=0;for(const r of S.rentals){
+    const mine=r.lines.filter(l=>l.item==id).reduce((a,l)=>a+lineSum(r,l,t),0);
+    if(mine){const d=add(r.discs,t);s+=mine-(d?d*mine/r.lines.reduce((a,l)=>a+lineSum(r,l,t),0):0)}
+    s+=r.fines.reduce((a,f)=>a+(f.item==id&&f.at<=t?f.sum:0),0);
+  }return s;
+}
+const what=r=>{const o=r.lines.filter(l=>left(l)>0);return(o.length?o:r.lines).map(l=>iname(l.item)+' '+(o.length?left(l):l.qty)+' ta').join(', ')};
+/* ---------- Bron ---------- */
+// Ijaradagi buyum d kuni hali mijozdami? Qaytish kuni yo'q yoki kechikkan bo'lsa, qaytmagan deb olinadi
+const holds=(r,d)=>!r.due||late(r)||d<=dnS(r.due);
+function busy(id,d,skipB,skipR){let n=0;for(const b of S.bookings)if(b.id!=skipB&&dnS(b.from)<=d&&d<=dnS(b.to))for(const l of b.lines)if(l.item==id)n+=l.qty;for(const r of S.rentals)if(r.id!=skipR&&holds(r,d))for(const l of r.lines)if(l.item==id)n+=left(l);return n}
+function freeOn(it,a,b,skipB,skipR){let m=Infinity;const ok=stock(it).ok;for(let d=a;d<=b;d++)m=Math.min(m,ok-busy(it.id,d,skipB,skipR));return m}
+const bwhat=b=>b.lines.map(l=>iname(l.item)+' '+l.qty+' ta').join(', ');
+const brow=b=>{const g=dnS(b.from)-dn(Date.now());return`<button data-a="booking" data-v="${b.id}"><div class="sp"><h3>${esc(b.name)}</h3><span class="tag ${g<0?'late':''}">${g<0?'Kelmadi':g==0?'Bugun oladi':g==1?'Ertaga oladi':g+' kundan keyin'}</span></div><p>${esc(bwhat(b))}</p><p class="mut">${uz(b.from)} – ${uz(b.to)}</p></button>`};
+const bsort=()=>[...S.bookings].sort((a,b)=>a.from<b.from?-1:1);
+/* ---------- SMS ---------- */
+const gsm=s=>s.replace(/[ʻʼ‘’`´]/g,"'").replace(/[“”«»]/g,'"').replace(/[–—−]/g,'-').replace(/\u00a0/g,' ').trim();
+function smsText(r,t){const s=sum(r,t),v={ism:r.name,buyum:what(r),sana:uz(ds(t)),qarz:fm(Math.max(0,s.debt)),jami:fm(s.total),tolangan:fm(s.paid),dokon:S.set.shop,tel:S.set.tel};return gsm(S.set.tpl.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m).replace(/ +/g,' '))}
+function plan(D){
+  const out=[],td=ds(Date.now());
+  for(const r of S.rentals)if(r.sms.on&&r.phone&&open_(r)&&r.sms.from)
+    for(let i=0;i<D;i++){const d=addD(td,i),g=dnS(d)-dnS(r.sms.from);if(g<0||g%r.sms.every)continue;const t=at0(d,S.set.time);out.push({id:r.id+'_'+d,phone:r.phone,at:t,text:smsText(r,t)})}
+  return out;
+}
+/* ---------- Namuna (faqat brauzerda) ---------- */
+function sample(){
+  const s=empty(),n=Date.now(),I=(id,name,q,p,d,bad)=>({id,name,day:d,buys:[{at:n-90*DAY,qty:q,price:p}],losses:bad?[{at:n-9*DAY,qty:bad,note:'Singan'}]:[]});
+  s.set.shop='Usta ijara';s.set.tel='+998905550100';s.demo=true;
+  s.items=[I('a','Arava',3,350000,10000),I('b','Apalovka',120,95000,2000,4),I('c','Bayok (ustun)',80,70000,1500),I('d','Lesa',20,420000,8000),I('e','Tarelka',300,9000,300,12)];
+  const R=(name,ph,ago,lines,x)=>({id:uid(),name,phone:ph,start:n-ago*DAY,due:'',mode:'kun',first:true,offW:[],offD:[],state:'Yaxshi',note:'',garov:'',lines:lines.map(([i,q,p])=>({item:i,qty:q,price:p,rets:[]})),fines:[],pays:[],discs:[],sms:{on:false,from:'',every:1},...x});
+  s.rentals=[R('Anvar usta','+998905550111',2,[['a',1,10000]],{fines:[{at:n-3e5,sum:50000,note:'Balon teshilgan',item:'a'}],due:ds(n+DAY)}),
+    R('Sherzod aka','+998905550122',11,[['b',60,2000],['c',40,1500]],{offW:[5],pays:[{at:n-11*DAY,sum:500000}],due:ds(n-DAY),garov:'Texpasport',sms:{on:true,from:ds(n),every:1}}),
+    R('Dilnoza opa','+998905550133',20,[['e',150,300]],{pays:[{at:n-18*DAY,sum:135000}]})];
+  s.rentals[2].lines[0].rets=[{at:n-18*DAY,qty:150,bad:0}];
+  return s;
+}
+/* ---------- Umumiy ko'rinish ---------- */
+const IC={back:'<path d="M15 5l-7 7 7 7"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/>',ijara:'<path d="M3 5h3l3 11h8l3-8H7"/><circle cx="10" cy="20" r="1.5"/><circle cx="16" cy="20" r="1.5"/>',ombor:'<path d="M3 9l9-5 9 5v11H3zM8 20v-7h8v7"/>',plus:'<path d="M12 5v14M5 12h14"/>',mijoz:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',hisobot:'<path d="M5 20V11M12 20V4M19 20v-6"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const TABS=[['ijara','Ijara'],['ombor','Ombor'],['plus','Berish'],['mijoz','Mijozlar'],['hisobot','Hisobot']];
+let tab='ijara',stack=[],flt='open',q='',per='all',tt;
+const btn=(a,t,c='',v='')=>`<button data-a="${a}" data-v="${esc(v)}" class="${c}">${t}</button>`;
+const fld=(id,l,v='',x='')=>`<label for="${id}">${l}<input id="${id}" value="${esc(v)}" ${x}></label>`;
+const NUM='inputmode="numeric" data-n autocomplete="off"';
+const ck=(id,l,on)=>`<label class="ck"><input type="checkbox" id="${id}" ${on?'checked':''}><span>${l}</span></label>`;
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(tt);tt=setTimeout(()=>$('toast').style.display='none',3500)}
+let askCb;function ask(m,ok,cb){askCb=cb;$('ask').innerHTML=`<div><p>${esc(m)}</p><div class="row" style="margin-top:18px">${btn('no',"Yo'q")}${btn('yes',ok,'main')}</div></div>`;$('ask').style.display='grid'}
+const closeAsk=()=>{$('ask').style.display='none';askCb=null};
+function push(v,id,x){stack.push({v,id,x});draw(1)}
+function pop(){stack.pop();draw(1)}
+function draw(top){
+  const c=stack[stack.length-1],[title,html]=(V[c?c.v:tab])(c?.id,c?.x);
+  $('top').innerHTML=(c?`<button data-a="back" aria-label="Orqaga">${ic('back')}</button>`:'')+`<h1>${esc(title)}</h1>`+(c?'':`<button data-a="set" aria-label="Sozlamalar">${ic('gear')}</button>`);
+  $('main').innerHTML=html;$('nav').style.display=c?'none':'';
+  $('nav').innerHTML='<div>'+TABS.map(([k,l])=>`<button data-a="tab" data-v="${k}" class="${k=='plus'?'give':k==tab?'on':''}">${ic(k)}${l}</button>`).join('')+'</div>';
+  if(top)scrollTo(0,0);live();document.querySelectorAll('[data-p]').forEach(e=>getPhoto(e.dataset.p).then(u=>u&&(e.src=u)));
+}
+window.onBack=()=>{if($('lock').style.display=='grid')return false;if($('view').style.display=='grid'&&!askCb){A.closeView();return true}if(askCb){closeAsk();return true}if(stack.length){pop();return true}if(tab!='ijara'){tab='ijara';draw(1);return true}return false};
+const V={
+ijara(){
+  const o=S.rentals.filter(open_),debt=S.rentals.reduce((s,r)=>s+Math.max(0,sum(r).debt),0),F=[['open','Ijarada',o.length],['late','Kechikkan',o.filter(late).length],['debt','Qarzdor',S.rentals.filter(r=>sum(r).debt>0).length],['done','Yopilgan',S.rentals.length-o.length],['book','Bron',S.bookings.length]],bt=S.bookings.filter(b=>dnS(b.from)==dn(Date.now()));
+  return['Ijara daftari',(S.demo?`<div class="note">Bu namuna ma'lumot, bemalol sinab ko'ring. ${btn('wipe','Tozalab, noldan boshlash','yel')}</div>`:'')+
+  (S.items.length?`<div class="sp"><span>Mijozlardagi qarz</span><span class="big ${debt?'bad':''}">${fm(debt)} so'm</span></div>
+  ${bt.length?`<div class="note"><b>Bugun bron bo'yicha oladi:</b> ${bt.map(b=>esc(b.name)+' ('+esc(bwhat(b))+')').join('; ')}</div>`:''}<div class="chips">${F.map(([k,l,n])=>btn('flt',l+' '+n,flt==k?'on':'',k)).join('')}</div>
+  <input id="q" type="search" placeholder="Ism, telefon yoki buyum" aria-label="Qidirish" value="${esc(q)}"><div id="rl" class="list">${rlist()}</div>`
+  :`<h2>Avval buyumlarni kiriting</h2><p>Arava, apalovka, bayok, lesa, idish-tovoq: nomi, soni, sotib olingan narxi va kunlik ijara narxi.</p><div class="foot">${btn('newItem',"Birinchi buyumni qo'shish",'main')}</div>`)]},
+ombor(){return['Ombor',`<div class="list">${S.items.map(it=>{const s=stock(it);return`<button data-a="item" data-v="${it.id}"><div class="sp"><h3>${esc(it.name)}</h3><span><b>${fm(it.day)}</b> so'm/kun</span></div>${bar(s)}</button>`}).join('')||'<p class="mut">Hali buyum kiritilmagan.</p>'}</div><div class="foot">${btn('newItem',"Buyum qo'shish",'main')}</div>`]},
+mijoz(){const c=clients();return['Mijozlar',`<div class="list">${c.map(x=>`<button data-a="client" data-v="${esc(x.k)}"><div class="sp"><h3>${esc(x.name)}</h3><span class="${x.debt>0?'bad':'good'}"><b>${x.debt>0?fm(x.debt)+" so'm qarz":x.debt<0?fm(-x.debt)+" so'm ortiqcha":"Qarzi yo'q"}</b></span></div><p class="mut">${esc(x.phone)} · ${x.rs.length} marta olgan${x.open?` · hozir ${x.open} ta ijarada`:''}</p></button>`).join('')||'<p class="mut">Buyum bergan mijozlaringiz shu yerda yig\'iladi.</p>'}</div>`]},
+client(k){const x=clients().find(c=>c.k==k);if(!x)return['Mijoz',''];return[x.name,`<div class="row">${btn('call',"Qo'ng'iroq",'yel',x.phone)}${btn('giveTo','Yana berish','',k)}</div><div class="tot"><div class="sp"><span>Jami olgan xizmati</span><span>${fm(x.total)}</span></div><div class="sp"><span>Qarzi</span><span class="big">${fm(x.debt)} so'm</span></div></div><div class="list">${x.rs.map(rrow).join('')}</div>`]},
+hisobot(){
+  const h=rep();return['Hisobot',`<div class="chips">${[['day','Bugun'],['mon','Shu oy'],['yr','Shu yil'],['all','Boshidan']].map(([k,l])=>btn('per',l,per==k?'on':'',k)).join('')}</div>${h}<div class="foot">${N?btn('printRep','PDF / chop etish','main'):''}${btn('shareRep',N?'Matn qilib yuborish':'Hisobotdan nusxa olish')}</div>`]},
+item(id){const it=item(id),s=stock(it),c=cost(it),g=itemInc(id,Date.now()),rs=S.rentals.filter(r=>r.lines.some(l=>l.item==id&&left(l)>0));
+  const hist=[...it.buys.map((b,i)=>[b.at,`Sotib olindi: ${b.qty} ta × ${fm(b.price)}`,'buys',i]),...it.losses.map((b,i)=>[b.at,`Chiqitga: ${b.qty} ta${b.note?' ('+esc(b.note)+')':''}`,'losses',i])];
+  for(const r of S.rentals)for(const l of r.lines)if(l.item==id)for(const x of l.rets)if(x.bad)hist.push([x.at,`${esc(r.name)} qaytarganda yaroqsiz: ${x.bad} ta`]);
+  return[it.name,bar(s)+`<div class="tot"><div class="sp"><span>Boshidan beri tushum</span><span class="big">${fm(g)}</span></div><div class="sp"><span>Sotib olishga ketgan</span><span>${fm(c)}</span></div><div class="sp"><span>${g>=c?'Sof foyda':"O'zini qoplashiga qoldi"}</span><b>${fm(Math.abs(g-c))} so'm</b></div></div>
+  <div class="row">${btn('buy','Yana sotib olindi','',id)}${btn('loss','Yaroqsiz / chiqit','',id)}</div>
+  ${rs.length?`<h2>Hozir kimda</h2><div class="list">${rs.map(rrow).join('')}</div>`:''}
+  ${bsort().some(b=>b.lines.some(l=>l.item==id))?`<h2>Bron qilingan</h2><div class="list">${bsort().filter(b=>b.lines.some(l=>l.item==id)).map(brow).join('')}</div>`:''}
+  <h2>Harakatlar</h2><div class="list">${hist.sort((a,b)=>b[0]-a[0]).map(h=>`<div class="sp"><span>${h[1]}<br><span class="mut">${dt(h[0])}</span></span>${h[2]?btn('delHist',"O'chirish",'fix',id+'|'+h[2]+'|'+h[3]):'<span></span>'}</div>`).join('')}</div>
+  <div class="foot">${btn('editItem',"Nomi va narxini o'zgartirish",'',id)}${btn('delItem',"Buyumni o'chirish",'bad',id)}</div>`]},
+itemForm(id){const it=id?item(id):null;return[it?'Buyumni tahrirlash':'Yangi buyum',fld('i-name','Buyum nomi',it?.name,'placeholder="Masalan: Arava" autocomplete="off"')+fld('i-day',"Bir kunlik ijara narxi, so'm (1 dona)",it?fm(it.day):'',NUM)+(it?'<p class="mut" style="margin-top:8px">Yangi narx keyingi ijaralarga qo\'llanadi. Berib qo\'yilganlari eski narxda qoladi.</p>':fld('i-qty','Soni','',NUM)+fld('i-buy',"Sotib olingan narxi, so'm (1 dona)",'',NUM))+`<div class="foot">${btn('saveItem','Saqlash','main',id||'')}</div>`]},
+buy(id){return['Yana sotib olindi',`<h3>${esc(iname(id))}</h3>`+fld('b-qty','Soni','',NUM)+fld('b-price',"Narxi, so'm (1 dona)",fm(item(id).buys.at(-1)?.price||0),NUM)+`<div class="foot">${btn('saveBuy','Saqlash','main',id)}</div>`]},
+loss(id){return['Yaroqsiz / chiqit',`<h3>${esc(iname(id))}</h3><p class="mut">O'zingizda turgan yaroqli soni: ${stock(item(id)).home} ta. Kiritilgan son umumiydan ayriladi.</p>`+fld('l-qty','Nechta yaroqsiz','',NUM)+fld('l-note','Izoh (xohlasangiz)')+`<div class="foot">${btn('saveLoss','Chiqitga chiqarish','main',id)}</div>`]},
+give(id,x){
+  const r=id?S.rentals.find(a=>a.id==id):null,s=S.set,bk=x&&S.bookings.find(a=>'b:'+a.id==x),c=bk||x&&clients().find(a=>a.k==x),t=r?r.start:Date.now(),w=r?r.offW:s.fri?[5]:[],m=r?r.mode:s.mode,sm=r?r.sms:{on:false,from:'',every:1};
+  return[r?'Ijarani tahrirlash':'Ijaraga berish',
+  fld('g-name','Kim oldi',r?.name||c?.name,'list="cl" autocomplete="off" placeholder="Ismi"')+fld('g-phone','Telefon raqami',r?.phone||c?.phone||'','type="tel" autocomplete="off" placeholder="90 123 45 67"')+'<p id="g-old" class="mut"></p>'+
+  `<h2>Qaysi buyum</h2>${S.items.map(it=>{const l=r?.lines.find(a=>a.item==it.id),mx=stock(it,id).home;return mx>0||l?`<div class="pick" data-i="${it.id}" data-max="${mx+(l?back(l):0)}" data-min="${l?back(l):0}"><div class="row"><div><b>${esc(it.name)}</b><br><span class="mut">${mx} ta bor · ${fm(it.day)}/kun</span></div><div class="step fix"><button data-a="dec" aria-label="Kamaytirish">−</button><input class="qt" inputmode="numeric" aria-label="${esc(it.name)} soni" value="${l?l.qty:bk?Math.max(0,Math.min(mx,bk.lines.find(a=>a.item==it.id)?.qty||0)):0}"><button data-a="inc" aria-label="Ko'paytirish">+</button></div></div><label class="pr">Kunlik narxi (1 dona)<input class="pc" ${NUM} value="${fm(l?l.price:it.day)}"></label></div>`:`<div class="pick mut">${esc(it.name)}: hammasi ijarada</div>`}).join('')||'<p class="mut">Avval omborga buyum kiriting.</p>'}
+  <h2>Vaqti</h2>${fld('g-start','Olgan vaqti',dl(t),`type="datetime-local" data-t="${dl(t)}"`)}${fld('g-due','Qaytarish kuni <small>(kelishilgan bo\'lsa)</small>',r?.due||bk?.to,'type="date"')}
+  <h2>Kunni hisoblash</h2><div class="chips" id="g-mode" data-v="${m}">${btn('mode',"Kalendar kuni bo'yicha",m=='kun'?'on':'','kun')}${btn('mode',"Soat bo'yicha, 24 soat = 1 sutka",m=='soat'?'on':'','soat')}</div>
+  <div id="g-fw">${ck('g-first','Olgan kuni ham hisoblansin',r?r.first:s.first)}</div>
+  ${ck('g-off',"Ishlatilmaydigan kun bor (pul yozilmaydi)",w.length||r?.offD.length)}<div id="g-ow" class="sub"><span class="mut">Har hafta:</span><div class="chips">${[1,2,3,4,5,6,0].map(d=>btn('wd',WD[d],w.includes(d)?'on wd':'wd',d)).join('')}</div>${fld('g-od','Yoki aniq bir kun','','type="date"')}<div class="chips" id="g-ods">${(r?.offD||[]).map(odc).join('')}</div></div>
+  <h2>Holati</h2><label for="g-state">Buyum holati<select id="g-state">${['Yaxshi',"O'rtacha",'Nuqsoni bor'].map(o=>`<option ${r?.state==o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>${fld('g-note','Izoh <small>(xohlasangiz)</small>',r?.note)}${fld('g-garov','Garovga nima qoldirdi <small>(xohlasangiz)</small>',r?.garov,'placeholder="Masalan: texpasport"')}
+  ${bk?.pay?`<p class="note">Bronda bergan avansi hisobga o'tadi: <b>${fm(bk.pay)} so'm</b></p>`:''}${r?'':fld('g-pay',"Oldindan to'lov, so'm <small>(bo'lsa)</small>",'',NUM)}
+  <h2>SMS xabarnoma</h2>${ck('g-sms','Mijozga SMS eslatma borsin',sm.on)}<div id="g-sw" class="sub">${fld('g-sf','Shu kundan boshlab',sm.from||ds(Date.now()+DAY),'type="date"')}<label for="g-se">Qanchada bir<select id="g-se">${[[1,'Har kuni'],[2,'2 kunda bir'],[3,'3 kunda bir'],[7,'Haftada bir']].map(([v,l])=>`<option value="${v}" ${sm.every==v?'selected':''}>${l}</option>`).join('')}</select></label><p class="mut" style="margin-top:8px">Soat ${s.time} da, buyum qaytguncha boradi.${N?" Sizning raqamingizdan, tarifingiz bo'yicha yuboriladi.":" SMS faqat telefonga o'rnatilgan dasturda ketadi."}</p></div>
+  <div class="tot" id="g-tot"></div><div class="foot">${btn('saveGive','Saqlash','yel',id||'')}</div>`]},
+rental(id){
+  const r=S.rentals.find(x=>x.id==id),t=Date.now(),s=sum(r,t),o=open_(r),pay=[...r.pays.map((p,i)=>[p.at,`To'lov: ${fm(p.sum)}`,'pays',i]),...r.fines.map((p,i)=>[p.at,`Jarima: ${fm(p.sum)}${p.note?' ('+esc(p.note)+')':''}`,'fines',i]),...r.discs.map((p,i)=>[p.at,`Chegirma: ${fm(p.sum)}`,'discs',i])];
+  r.lines.forEach((l,j)=>l.rets.forEach((x,i)=>pay.push([x.at,`Qaytdi: ${esc(iname(l.item))} ${x.qty} ta${x.bad?`, ${x.bad} tasi yaroqsiz`:''}`,'ret'+j,i])));
+  const L=N&&r.sms.on?JSON.parse(N.smsLog()).filter(x=>x.id.startsWith(r.id)).slice(-5).reverse():[];
+  return[r.name,`<p>${tag(r)} <span class="mut">${esc(r.phone)}</span></p>
+  <div class="tot">${r.lines.map(l=>parts(r,l,t).map(p=>`<div class="sp"><span>${esc(iname(l.item))}<br><span class="mut">${p[1]} kun × ${p[0]} ta × ${fm(l.price)}${p[2]?' · qaytgan':''}</span></span><span>${fm(p[0]*p[1]*l.price)}</span></div>`).join('')).join('')}
+  ${s.fine?`<div class="sp"><span>Jarima</span><span>${fm(s.fine)}</span></div>`:''}${s.disc?`<div class="sp"><span>Chegirma</span><span>−${fm(s.disc)}</span></div>`:''}<div class="sp"><b>Jami</b><b>${fm(s.total)}</b></div>${s.paid?`<div class="sp"><span>To'lagan</span><span>${fm(s.paid)}</span></div>`:''}
+  <div class="sp" style="margin-top:8px"><span>${s.debt<0?'Mijozga qaytariladi':'Mijoz beradi'}</span><span class="big">${fm(Math.abs(s.debt))} so'm</span></div></div>
+  <div class="foot">${o?btn('ret','Qaytarib olish','main',id):''}<div class="row">${btn('pay',"To'lov",'yel',id)}${btn('fine','Jarima','',id)}</div><div class="row">${btn('call',"Qo'ng'iroq",'',r.phone)}${btn('sms1','SMS','',id)}${btn('chek',N?'Chek':'Chek nusxasi','',id)}</div></div>
+  <h2>Rasmlar</h2><div class="ph">${(r.photos||[]).map(f=>`<button data-a="photo" data-v="${id}|${f.id}" aria-label="Rasmni ochish"><img data-p="${f.id}" alt=""><span>${f.k=='ol'?'Berganda':'Qaytganda'}</span></button>`).join('')}</div><div class="row">${cam('ol',id,'Berilgandagi holatini suratga olish')}${cam('qayt',id,'Qaytgandagi holatini suratga olish')}</div>
+  <h2>Shartlari</h2><div class="list"><div class="sp"><span>Olgan vaqti</span><b>${dt(r.start)}</b></div>${r.due?`<div class="sp"><span>Qaytarish kuni</span><b class="${late(r)?'bad':''}">${uz(r.due)}</b></div>`:''}<div class="sp"><span>Hisob</span><b>${r.mode=='soat'?"Soat bo'yicha, 24 soat":'Kalendar kuni, olgan kuni '+(r.first?'ham kiradi':'kirmaydi')}</b></div>${r.offW.length||r.offD.length?`<div class="sp"><span>Ishlatilmaydi</span><b>${[...r.offW.map(d=>WD[d]),...r.offD.map(uz)].join(', ')}</b></div>`:''}<div class="sp"><span>Holati</span><b>${esc(r.state)}</b></div>${r.garov?`<div class="sp"><span>Garov</span><b>${esc(r.garov)}</b></div>`:''}${r.note?`<div class="sp"><span>Izoh</span><b>${esc(r.note)}</b></div>`:''}<div class="sp"><span>SMS eslatma</span><b>${r.sms.on?uz(r.sms.from)+' dan'+(o?'':" (to'xtadi)"):"Yo'q"}</b></div></div>
+  ${L.length?`<h2>Ketgan SMS</h2><div class="list">${L.map(x=>`<div class="sp"><span>${dt(x.at)}</span><b class="${x.st=='ok'?'good':x.st=='err'?'bad':''}">${x.st=='ok'?'Yuborildi':x.st=='err'?'Ketmadi':'Kutilmoqda'}</b></div>`).join('')}</div>`:''}
+  ${pay.length?`<h2>Harakatlar</h2><div class="list">${pay.sort((a,b)=>b[0]-a[0]).map(p=>`<div class="sp"><span>${p[1]}<br><span class="mut">${dt(p[0])}</span></span>${btn('delMove',"O'chirish",'fix',id+'|'+p[2]+'|'+p[3])}</div>`).join('')}</div>`:''}
+  <div class="foot">${btn('editR','Tahrirlash','',id)}${btn('delR',"Yozuvni o'chirish",'bad',id)}</div>`]},
+ret(id){const r=S.rentals.find(x=>x.id==id),t=dl(Date.now());return['Qaytarib olish',fld('r-at','Qaytgan vaqti',t,`type="datetime-local" data-t="${t}"`)+r.lines.map((l,j)=>left(l)>0?`<h2>${esc(iname(l.item))} <span class="mut">${left(l)} ta unda</span></h2><div class="row"><label>Qaytdi<input class="rq" data-j="${j}" ${NUM} value="${left(l)}"></label><label>Yaroqsiz / yo'qolgan<input class="rb" data-j="${j}" ${NUM} value="0"></label></div>`:'').join('')+
+  `<p class="mut" style="margin-top:8px">Hammasi qaytmagan bo'lsa sonini kamaytiring, qolganiga hisob davom etadi.</p><h2>Hisob-kitob</h2>${ck('r-f','Jarima',0)}<div id="r-fw" class="sub">${fineF(r)}</div>${fld('r-disc',"Chegirma, so'm <small>(bo'lsa)</small>",'',NUM)}${fld('r-pay',"Hozir to'ladi, so'm",'',NUM)}<div class="chips">${btn('full',"To'liq to'ladi",'yel')}</div><div class="tot" id="r-tot"></div><div class="foot">${btn('saveRet','Qaytarib olindi','yel',id)}</div>`]},
+booking(id){const b=S.bookings.find(x=>x.id==id);return[b.name,`<p class="mut">${esc(b.phone)}</p><div class="tot"><div class="sp"><span>Bron kunlari</span><b>${uz(b.from)} – ${uz(b.to)}</b></div>${b.lines.map(l=>`<div class="sp"><span>${esc(iname(l.item))}</span><b>${l.qty} ta</b></div>`).join('')}${b.pay?`<div class="sp"><span>Avans bergan</span><b>${fm(b.pay)} so'm</b></div>`:''}</div>${b.note?`<p class="note">${esc(b.note)}</p>`:''}<div class="foot">${btn('giveBook','Keldi, ijaraga berish','yel',id)}<div class="row">${btn('call',"Qo'ng'iroq",'',b.phone)}${btn('editBook','Tahrirlash','',id)}</div>${btn('delBook','Bronni bekor qilish','bad',id)}</div>`]},
+bookForm(id){const b=id&&S.bookings.find(x=>x.id==id),t=ds(Date.now());return[b?'Bronni tahrirlash':'Bron qilish',fld('k-name','Kim oladi',b?.name,'list="cl" autocomplete="off" placeholder="Ismi"')+fld('k-phone','Telefon raqami',b?.phone,'type="tel" autocomplete="off" placeholder="90 123 45 67"')+`<div class="row">${fld('k-from','Oladigan kuni',b?.from||addD(t,1),'type="date"')}${fld('k-to','Qaytaradigan kuni',b?.to||addD(t,2),'type="date"')}</div><h2>Qaysi buyum</h2>${S.items.map(it=>`<div class="pick" data-i="${it.id}" data-max="${stock(it).ok}" data-min="0"><div class="row"><div><b>${esc(it.name)}</b><br><span class="mut fr"></span></div><div class="step fix"><button data-a="dec" aria-label="Kamaytirish">−</button><input class="qt" inputmode="numeric" aria-label="${esc(it.name)} soni" value="${b?.lines.find(l=>l.item==it.id)?.qty||0}"><button data-a="inc" aria-label="Ko'paytirish">+</button></div></div></div>`).join('')}${fld('k-pay',"Avans, so'm <small>(bo'lsa)</small>",b?.pay?fm(b.pay):'',NUM)}${fld('k-note','Izoh <small>(xohlasangiz)</small>',b?.note)}<div class="foot">${btn('saveBook','Bronni saqlash','yel',id||'')}</div>`]},
+pin(){return['PIN kod',`<p>Dastur ochilganda va 2 daqiqadan ko'p yopiq turganda so'raladi.</p>`+fld('n-1','Yangi PIN, 4 ta raqam','','type="password" inputmode="numeric" maxlength="4" autocomplete="off"')+fld('n-2','Yana bir marta','','type="password" inputmode="numeric" maxlength="4" autocomplete="off"')+`<p class="note">Esdan chiqsa, telefonning o'z quluf kodi bilan ochiladi. Telefoningizda quluf qo'yilgan bo'lsin.</p><div class="foot">${btn('savePin',"PIN qo'yish",'main')}</div>`]},
+cloud(){return['Ikki telefonda ishlash',`<p>Birinchi telefonda yangi akkaunt oching. Ikkinchisida shu email va parol bilan kiring, daftar ikkalasida bir xil bo'ladi.</p>`+fld('c-mail','Email','','type="email" autocomplete="off"')+fld('c-pass','Parol, kamida 6 ta belgi','','type="password" autocomplete="off"')+`<div class="foot">${btn('signup','Yangi akkaunt ochish','main')}${btn('signin','Bor akkauntga kirish')}</div>`]},
+pay(id){const r=S.rentals.find(x=>x.id==id),d=sum(r).debt;return["To'lov",`<h3>${esc(r.name)}</h3><p>Hozirgi qarzi: <b>${fm(d)} so'm</b></p>`+fld('p-sum',"Qancha berdi, so'm",d>0?fm(d):'',NUM)+`<div class="foot">${btn('savePay','Saqlash','main',id)}</div>`]},
+fine(id){const r=S.rentals.find(x=>x.id==id);return['Jarima',`<h3>${esc(r.name)}</h3>${fineF(r)}<div class="foot">${btn('saveFine',"Hisobga qo'shish",'main',id)}</div>`]},
+set(){const s=S.set;return['Sozlamalar',fld('s-shop','Ijara nomi (SMS va chekda chiqadi)',s.shop)+fld('s-tel','Telefoningiz (SMS va chekda chiqadi)',s.tel,'type="tel"')+
+  `<h2>Yangi ijara uchun odatiy</h2>${ck('s-first','Olgan kuni ham hisoblansin',s.first)}${ck('s-soat',"Sutkani soat bo'yicha hisoblash",s.mode=='soat')}${ck('s-fri','Juma kuni hisoblanmasin',s.fri)}
+  <h2>SMS</h2>${fld('s-time','Yuborish soati',s.time,'type="time"')}<label for="s-tpl">SMS matni<textarea id="s-tpl" rows="4">${esc(s.tpl)}</textarea></label><p class="mut">O'zi qo'yiladi: {ism} {buyum} {sana} {qarz} {jami} {tolangan} {dokon} {tel}</p><p class="mut" id="s-len"></p>${N?`<p class="note">SMS ruxsati: <b>${N.hasSms()?'berilgan':'berilmagan'}</b> ${N.hasSms()?'':btn('perm','Ruxsat berish','yel')}</p>`:''}
+  <div class="foot">${btn('saveSet','Saqlash','main')}</div>
+  <h2>PIN kod</h2><div class="foot">${dev.pin?btn('newPin',"PIN kodni o'zgartirish")+btn('noPin','PIN kodni olib tashlash','bad'):btn('newPin',"PIN kod qo'yish")}</div>
+  <h2>Ikki telefonda ishlash</h2>${!N?`<p class="mut">Bulut faqat telefonga o'rnatilgan dasturda ishlaydi.</p>`:dev.cloud?`<p><b>${esc(dev.cloud.email)}</b><br><span id="c-st">${esc(cst())}</span></p>${ck('c-sms','SMS eslatmalar shu telefondan ketsin',dev.sms)}<p class="mut">Faqat bitta telefonda yoqilsin, aks holda mijozga ikki marta boradi.</p><div class="foot">${btn('syncNow','Hozir yangilash')}${btn('logout','Akkauntdan chiqish','bad')}</div>`:FB.apiKey?`<div class="foot">${btn('cloud','Bulutga ulash')}</div>`:`<p class="mut">Hali ulanmagan. Firebase ma'lumotlari firebase-config.js fayliga yozilib, APK qayta yig'ilgach shu yerda kirish chiqadi.</p>`}
+  <h2>Zaxira nusxa</h2><p>Telefon yo'qolsa yoki almashtirilsa, daftar shu nusxadan tiklanadi. Haftada bir marta saqlab, Telegramda o'zingizga yuborib qo'ying. Rasmlar bu nusxaga kirmaydi.</p><div class="foot">${btn('exp',N?'Zaxirani faylga saqlash':'Zaxiradan nusxa olish')}<label class="note" style="cursor:pointer">Zaxiradan tiklash<input id="imp" type="file" style="display:block;margin-top:8px;width:100%"></label>${btn('wipe',"Hamma ma'lumotni o'chirish",'bad')}</div>`]}
+};
+const odc=d=>`<button data-a="odx" data-v="${d}" class="on od">${uz(d)} ×</button>`;
+const fineF=r=>fld('f-sum',"Qancha, so'm",'',NUM)+fld('f-note','Nima uchun','','placeholder="Masalan: balon teshilgan"')+(r.lines.length>1?`<label for="f-item">Qaysi buyum<select id="f-item">${r.lines.map(l=>`<option value="${l.item}">${esc(iname(l.item))}</option>`).join('')}</select></label>`:'');
+const readFine=(r,at)=>({at,sum:num($('f-sum').value),note:$('f-note').value.trim(),item:$('f-item')?.value||r.lines[0].item});
+const bar=s=>`<div class="bar">${[['h',s.home],['r',s.out],['b',s.bad]].map(([c,n])=>`<i class="${c}" style="width:${s.all?n/s.all*100:0}%"></i>`).join('')}</div><div class="key"><span>Jami <b>${s.all}</b></span><span><i class="h"></i>O'zimizda <b>${s.home}</b></span><span><i class="r"></i>Arendada <b>${s.out}</b></span>${s.bad?`<span><i class="b"></i>Yaroqsiz <b>${s.bad}</b></span>`:''}</div>`;
+const cam=(k,id,t)=>`<label class="cam">${t}<input type="file" accept="image/*" capture="environment" data-cam="${k}|${id}"></label>`;
+const tag=r=>late(r)?`<span class="tag late">${dn(Date.now())-dnS(r.due)} kun kechikdi</span>`:open_(r)?'<span class="tag">Ijarada</span>':'<span class="tag off">Qaytgan</span>';
+const rrow=r=>{const s=sum(r);return`<button data-a="rental" data-v="${r.id}"><div class="sp"><h3>${esc(r.name)}</h3><span class="big ${s.debt>0?'bad':'good'}">${s.debt>0?fm(s.debt):s.debt<0?'+'+fm(-s.debt):"To'langan"}</span></div><p>${esc(what(r))}</p><p class="mut">${tag(r)} ${dt(r.start)} dan</p></button>`};
+function rlist(){if(flt=='book'){const k=q.toLowerCase();return bsort().filter(b=>!k||(b.name+' '+b.phone+' '+bwhat(b)).toLowerCase().includes(k)).map(brow).join('')+`<div class="foot">${btn('newBook','Bron qilish','main')}</div>`}const k=q.toLowerCase(),d=k.replace(/\D/g,'');const a=S.rentals.filter(r=>(flt=='open'?open_(r):flt=='late'?late(r):flt=='debt'?sum(r).debt>0:!open_(r))&&(!k||(r.name+' '+what(r)).toLowerCase().includes(k)||(d&&r.phone.includes(d)))).sort((a,b)=>b.start-a.start);return a.map(rrow).join('')||`<p class="mut">${k?'Topilmadi.':"Bu ro'yxat hozircha bo'sh."}</p>`}
+function clients(){const m={};for(const r of [...S.rentals].sort((a,b)=>b.start-a.start)){const k=r.phone||r.name,x=m[k]??={k,name:r.name,phone:r.phone,rs:[],debt:0,total:0,open:0},s=sum(r);x.rs.push(r);x.debt+=s.debt;x.total+=s.total;x.open+=open_(r)?1:0}return Object.values(m).sort((a,b)=>b.debt-a.debt)}
+function perStart(){const d=new Date(),y=d.getFullYear();return per=='day'?at0(ds(d))-1:per=='mon'?new Date(y,d.getMonth(),1)-1:per=='yr'?new Date(y,0,1)-1:-Infinity}
+function rep(){
+  const t=Date.now(),a=perStart(),T={rent:0,fine:0,disc:0,paid:0};let debt=0;
+  for(const r of S.rentals){const x=sum(r,t),y=sum(r,a);for(const k in T)T[k]+=x[k]-y[k];debt+=Math.max(0,x.debt)}
+  for(const b of S.bookings)if(b.pay&&b.at>a)T.paid+=b.pay;
+  const I=S.items.map(it=>({it,s:stock(it),all:itemInc(it.id,t),p:itemInc(it.id,t)-itemInc(it.id,a),c:cost(it)})).sort((x,y)=>y.p-x.p),mx=Math.max(1,...I.map(i=>i.p));
+  return`<div class="tot"><div class="sp"><span>Qo'lga tushgan pul</span><span class="big">${fm(T.paid)} so'm</span></div><div class="sp"><span>Yozilgan ijara haqi</span><span>${fm(T.rent)}</span></div><div class="sp"><span>Jarimalar</span><span>${fm(T.fine)}</span></div>${T.disc?`<div class="sp"><span>Chegirmalar</span><span>−${fm(T.disc)}</span></div>`:''}<div class="sp"><span>Hozir mijozlardagi qarz</span><b>${fm(debt)}</b></div></div>
+  <h2>Balans</h2><table><tr><th>Buyum</th><th>Jami</th><th>O'zimizda</th><th>Arendada</th><th>Yaroqsiz</th></tr>${I.map(({it,s})=>`<tr><td>${esc(it.name)}</td><td>${s.all}</td><td>${s.home}</td><td>${s.out}</td><td>${s.bad||''}</td></tr>`).join('')}</table>
+  <h2>Qaysi buyum qancha keltirdi</h2><p class="mut">${{day:'Bugun',mon:'Shu oyda',yr:'Shu yilda',all:'Boshidan beri'}[per]}: ijara va jarima, hali to'lanmagani ham kiradi.</p><div class="list">${I.map(i=>`<div><div class="sp"><b>${esc(i.it.name)}</b><b>${fm(i.p)} so'm</b></div><div class="bar" style="background:none"><i class="r" style="width:${i.p/mx*100}%"></i></div></div>`).join('')}</div>
+  <h2>Boshidan beri foyda</h2><table><tr><th>Buyum</th><th>Tushum</th><th>Sotib olingan</th><th>Foyda</th></tr>${I.map(i=>`<tr><td>${esc(i.it.name)}</td><td>${fm(i.all)}</td><td>${fm(i.c)}</td><td class="${i.all>=i.c?'good':'bad'}"><b>${fm(i.all-i.c)}</b></td></tr>`).join('')}<tr><td><b>Jami</b></td><td><b>${fm(I.reduce((s,i)=>s+i.all,0))}</b></td><td><b>${fm(I.reduce((s,i)=>s+i.c,0))}</b></td><td><b>${fm(I.reduce((s,i)=>s+i.all-i.c,0))}</b></td></tr></table><p class="mut">Minus chiqsa, buyum hali o'z pulini qoplamagan.</p>`}
+function repText(){const t=Date.now();return`${S.set.shop||'Ijara'}: hisobot, ${dt(t)}\n`+S.items.map(it=>{const s=stock(it);return`${it.name}: jami ${s.all}, o'zimizda ${s.home}, arendada ${s.out}, yaroqsiz ${s.bad}; tushum ${fm(itemInc(it.id,t))} so'm`}).join('\n')+`\nMijozlardagi qarz: ${fm(S.rentals.reduce((s,r)=>s+Math.max(0,sum(r).debt),0))} so'm`}
+function chek(r){const t=Date.now(),s=sum(r,t);return[S.set.shop||'Ijara cheki',S.set.tel,`Mijoz: ${r.name}`,`Olgan vaqti: ${dt(r.start)}`,...r.lines.flatMap(l=>parts(r,l,t).map(p=>`${iname(l.item)}: ${p[1]} kun x ${p[0]} ta x ${fm(l.price)} = ${fm(p[0]*p[1]*l.price)}`)),...r.fines.map(f=>`Jarima${f.note?' ('+f.note+')':''}: ${fm(f.sum)}`),s.disc?`Chegirma: ${fm(s.disc)}`:'',`Jami: ${fm(s.total)} so'm`,`To'langan: ${fm(s.paid)} so'm`,`Qoldi: ${fm(Math.max(0,s.debt))} so'm`,`${dt(t)} holatiga`].filter(Boolean).join('\n')}
+const share=t=>N?N.share(t):copy(t);
+function copy(t){const no=()=>ask('Nusxa olishga brauzer ruxsat bermadi.','Tushunarli',()=>{});try{navigator.clipboard.writeText(t).then(()=>toast('Nusxa olindi.'),no)}catch(e){no()}}
+/* ---------- Jonli hisob ---------- */
+const edited=(id)=>{const e=$(id);return e.value&&e.value!=e.dataset.t?new Date(e.value).getTime():null};
+function readGive(id){
+  const old=id&&S.rentals.find(r=>r.id==id),off=$('g-off').checked,lines=[];
+  document.querySelectorAll('.pick[data-i]').forEach(p=>{const n=num(p.querySelector('.qt').value),o=old&&old.lines.find(l=>l.item==p.dataset.i);if(n>0)lines.push({item:p.dataset.i,qty:n,price:num(p.querySelector('.pc').value),rets:o?o.rets:[]})});
+  return{id:id||uid(),name:$('g-name').value.trim(),phone:phone($('g-phone').value),start:edited('g-start')??(old?old.start:Date.now()),due:$('g-due').value,mode:$('g-mode').dataset.v,first:$('g-first').checked,
+  offW:off?[...document.querySelectorAll('.wd.on')].map(b=>+b.dataset.v):[],offD:off?[...document.querySelectorAll('.od')].map(b=>b.dataset.v):[],state:$('g-state').value,note:$('g-note').value.trim(),garov:$('g-garov').value.trim(),lines,
+  fines:old?old.fines:[],pays:old?old.pays:[],discs:old?old.discs:[],photos:old?.photos||[],sms:{on:$('g-sms').checked,from:$('g-sf').value,every:+$('g-se').value}}}
+function readRet(id){
+  const r=JSON.parse(JSON.stringify(S.rentals.find(x=>x.id==id))),now=Date.now(),at=edited('r-at')??now;let err='';
+  document.querySelectorAll('.rq').forEach(e=>{const j=+e.dataset.j,l=r.lines[j],n=num(e.value),b=num(document.querySelector(`.rb[data-j="${j}"]`).value);if(n>left(l))err=`${iname(l.item)}: mijozda ${left(l)} ta bor.`;if(b>n)err=`${iname(l.item)}: yaroqsizi qaytganidan ko'p bo'lib qoldi.`;if(n)l.rets.push({at,qty:n,bad:b})});
+  if(at<r.start)err='Qaytgan vaqti olgan vaqtidan oldin.';if(at>now+6e4)err="Qaytgan vaqti hali kelmagan.";
+  if($('r-f').checked){const f=readFine(r,now);if(f.sum)r.fines.push(f)}
+  const d=num($('r-disc').value),p=num($('r-pay').value);if(d)r.discs.push({at:now,sum:d});
+  const before=sum(r,now).debt;if(p)r.pays.push({at:now,sum:p});
+  if(d>sum(r,now).rent+sum(r,now).fine)err="Chegirma jami summadan katta.";
+  return{r,err,before,s:sum(r,now)}}
+function live(){
+  const c=stack[stack.length-1];if(!c)return;
+  if(c.v=='give'){
+    $('g-fw').style.display=$('g-mode').dataset.v=='kun'?'':'none';$('g-ow').style.display=$('g-off').checked?'':'none';$('g-sw').style.display=$('g-sms').checked?'':'none';
+    document.querySelectorAll('.pick[data-i]').forEach(p=>p.classList.toggle('on',num(p.querySelector('.qt').value)>0));
+    $('cl').innerHTML=clients().map(x=>`<option value="${esc(x.name)}">${esc(x.phone)}</option>`).join('');
+    const ph=phone($('g-phone').value),o=ph&&clients().find(x=>x.phone==ph);$('g-old').textContent=o&&!c.id?(o.debt>0?`Diqqat: eski qarzi ${fm(o.debt)} so'm. `:"Eski mijoz, qarzi yo'q. ")+`${o.rs.length} marta olgan.`:'';$('g-old').className=o?.debt>0?'bad':'mut';
+    const r=readGive(c.id),d=r.lines.reduce((s,l)=>s+l.qty*l.price,0);let h=`<div class="sp"><span>Bir kunga</span><span class="big">${fm(d)} so'm</span></div>`;
+    if(r.due&&d){const e=r.mode=='soat'?at0(r.due,dl(r.start).slice(11)):at0(r.due,'23:59');if(e>=r.start){const n=days(r,r.start,e);h+=`<div class="sp"><span>${uz(r.due)} gacha, ${n} kun</span><b>${fm(n*d)} so'm</b></div>`}}
+    $('g-tot').innerHTML=h;
+  }
+  if(c.v=='bookForm'){const a=$('k-from').value,b=$('k-to').value;$('cl').innerHTML=clients().map(x=>`<option value="${esc(x.name)}">${esc(x.phone)}</option>`).join('');document.querySelectorAll('.pick[data-i]').forEach(p=>{const n=num(p.querySelector('.qt').value),f=a&&b&&a<=b?freeOn(item(p.dataset.i),dnS(a),Math.min(dnS(b),dnS(a)+366),c.id):0,e=p.querySelector('.fr');p.classList.toggle('on',n>0);p.dataset.f=f;e.textContent=`Shu kunlarga ${Math.max(0,f)} ta bo'sh`;e.className='fr '+(n>f?'bad':'mut')})}
+  if(c.v=='ret'){$('r-fw').style.display=$('r-f').checked?'':'none';const{s,err}=readRet(c.id);$('r-tot').innerHTML=err?esc(err):`<div class="sp"><span>Ijara haqi</span><span>${fm(s.rent)}</span></div>${s.fine?`<div class="sp"><span>Jarima</span><span>${fm(s.fine)}</span></div>`:''}${s.disc?`<div class="sp"><span>Chegirma</span><span>−${fm(s.disc)}</span></div>`:''}<div class="sp"><b>Jami</b><b>${fm(s.total)}</b></div><div class="sp"><span>To'lagan</span><span>${fm(s.paid)}</span></div><div class="sp"><span>${s.debt<0?'Mijozga qaytariladi':'Qoldi'}</span><span class="big">${fm(Math.abs(s.debt))} so'm</span></div>`}
+  if(c.v=='set'){const t=S.set.tpl;S.set.tpl=$('s-tpl').value;const r=S.rentals[0]||{name:'Anvar usta',start:Date.now(),mode:'kun',first:true,offW:[],offD:[],lines:[],fines:[],pays:[],discs:[]};const x=smsText(r,Date.now());S.set.tpl=t;const u=/[^\x20-\x7e\n]/.test(x),n=x.length,k=u?(n<=70?1:Math.ceil(n/67)):(n<=160?1:Math.ceil(n/153));$('s-len').textContent=`Namuna: "${x}" (${n} belgi, ${k} ta SMS puli)`}
+}
+/* ---------- Amallar ---------- */
+const rid=i=>S.rentals.find(r=>r.id==i);
+const A={
+back:pop,yes(){const f=askCb;closeAsk();f&&f()},no:closeAsk,
+tab(v){if(v=='plus'){if(!S.items.length){toast('Avval buyum kiriting.');return push('itemForm')}return push('give')}tab=v;stack=[];draw(1)},
+set(){push('set')},flt(v){flt=v;draw()},per(v){per=v;draw()},item(v){push('item',v)},client(v){push('client',v)},rental(v){push('rental',v)},
+newItem(){push('itemForm')},editItem(v){push('itemForm',v)},buy(v){push('buy',v)},loss(v){push('loss',v)},ret(v){push('ret',v)},pay(v){push('pay',v)},fine(v){push('fine',v)},editR(v){push('give',v)},giveTo(v){push('give',null,v)},
+saveItem(id){const name=$('i-name').value.trim(),day=num($('i-day').value);if(!name)return toast('Buyum nomini yozing.');if(!day)return toast('Kunlik ijara narxini yozing.');
+  if(S.items.some(i=>i.id!=id&&i.name.toLowerCase()==name.toLowerCase()))return toast("Bu nomli buyum bor. Soni ko'paygan bo'lsa, uning ichidan qo'shing.");
+  if(id)Object.assign(item(id),{name,day});else{const qty=num($('i-qty').value);if(!qty)return toast('Sonini yozing.');S.items.push({id:uid(),name,day,buys:[{at:Date.now(),qty,price:num($('i-buy').value)}],losses:[]})}save();pop();toast('Saqlandi.')},
+saveBuy(id){const qty=num($('b-qty').value);if(!qty)return toast('Sonini yozing.');item(id).buys.push({at:Date.now(),qty,price:num($('b-price').value)});save();pop()},
+saveLoss(id){const qty=num($('l-qty').value),h=stock(item(id)).home;if(!qty)return toast('Sonini yozing.');if(qty>h)return toast(`O'zingizda ${h} ta bor, xolos.`);item(id).losses.push({at:Date.now(),qty,note:$('l-note').value.trim()});save();pop()},
+delItem(id){if([...S.rentals,...S.bookings].some(r=>r.lines.some(l=>l.item==id)))return toast("Bu buyum ijara yozuvlarida bor, o'chirilsa hisob buziladi. Kerak bo'lmasa, sonini chiqitga chiqaring.");ask(`${iname(id)} o'chirilsinmi?`,"O'chirish",()=>{S.items=S.items.filter(i=>i.id!=id);save();pop()})},
+delHist(v){const[id,k,i]=v.split('|'),it=item(id);if(k=='buys'&&stock(it).home<it.buys[i].qty)return toast("Bu buyumlarning bir qismi ijarada yoki chiqitda, o'chirib bo'lmaydi.");ask("Shu yozuv o'chirilsinmi?","O'chirish",()=>{it[k].splice(+i,1);save();draw()})},
+inc(v,b){stepq(b,1)},dec(v,b){stepq(b,-1)},
+mode(v){$('g-mode').dataset.v=v;$('g-mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));live()},
+wd(v,b){b.classList.toggle('on');live()},odx(v,b){b.remove();live()},
+saveGive(id,_,force){const r=readGive(id),bk=S.bookings.find(b=>'b:'+b.id==stack.at(-1).x);if(!r.name)return toast('Kim olganini yozing.');if(r.phone.replace(/\D/g,'').length<7)return toast('Telefon raqamini yozing.');if(!r.lines.length)return toast('Buyumni tanlang.');
+  for(const p of document.querySelectorAll('.pick[data-i]')){const n=num(p.querySelector('.qt').value);if(n>+p.dataset.max)return toast(`${iname(p.dataset.i)}: eng ko'pi ${p.dataset.max} ta.`);if(n<+p.dataset.min)return toast(`${iname(p.dataset.i)}: ${p.dataset.min} tasi qaytgan, undan kam bo'lmaydi.`)}
+  if(r.lines.some(l=>!l.price))return toast('Kunlik narxni yozing.');if(r.start>Date.now()+6e4)return toast('Olgan vaqti hali kelmagan.');if(r.due&&dnS(r.due)<dn(r.start))return toast('Qaytarish kuni olgan kunidan oldin.');if(r.lines.some(l=>l.rets.some(x=>x.at<r.start)))return toast('Olgan vaqti qaytgan vaqtidan keyin bo\'lib qoldi.');
+  if(r.offW.length==7)return toast("Haftaning hamma kuni belgilanib qoldi.");
+  if(r.sms.on&&!r.sms.from)return toast('SMS qaysi kundan borishini tanlang.');
+  if(!force){const t0=dn(Date.now()),t1=r.due?dnS(r.due):t0+60;for(const l of r.lines){const b=S.bookings.filter(b=>b.id!=bk?.id&&b.lines.some(x=>x.item==l.item)&&dnS(b.to)>=t0&&dnS(b.from)<=t1).sort((a,b)=>a.from<b.from?-1:1)[0];
+    if(b&&left(l)>0&&freeOn(item(l.item),t0,t1,bk?.id,id)<left(l))return ask(`${iname(l.item)}: ${uz(b.from)} kuniga ${b.name} bron qilgan, unga yetmay qolishi mumkin. Baribir berilsinmi?`,'Berish',()=>A.saveGive(id,_,true))}}
+  if(bk){if(bk.pay)r.pays.push({at:bk.at,sum:bk.pay});S.bookings=S.bookings.filter(b=>b!=bk)}
+  if(id)S.rentals[S.rentals.findIndex(x=>x.id==id)]=r;else{const p=num($('g-pay').value);if(p)r.pays.push({at:Math.max(r.start,Date.now()),sum:p});S.rentals.push(r)}
+  if(r.sms.on&&N&&!N.hasSms())N.askSms();save();stack.pop();if(!id){tab='ijara';flt='open';stack=[{v:'rental',id:r.id}]}draw(1);toast('Saqlandi.')},
+full(){const e=$('r-pay');e.value='';const{s}=readRet(stack.at(-1).id);e.value=s.debt>0?fm(s.debt):'';live()},
+saveRet(id){const{r,err,s}=readRet(id),o=rid(id);if(err)return toast(err);if(JSON.stringify(r.lines)==JSON.stringify(o.lines))return toast('Qaytgan sonini yozing.');S.rentals[S.rentals.indexOf(o)]=r;save();pop();toast(s.debt>0?`Qabul qilindi. Qarzi: ${fm(s.debt)} so'm`:'Qabul qilindi.')},
+savePay(id){const p=num($('p-sum').value);if(!p)return toast('Summani yozing.');rid(id).pays.push({at:Date.now(),sum:p});save();pop()},
+saveFine(id){const f=readFine(rid(id),Date.now());if(!f.sum)return toast('Jarima summasini yozing.');rid(id).fines.push(f);save();pop()},
+delMove(v){const[id,k,i]=v.split('|'),r=rid(id),a=k.startsWith('ret')?r.lines[+k.slice(3)].rets:r[k];
+  if(k.startsWith('ret')){const l=r.lines[+k.slice(3)],x=a[i],h=stock(item(l.item)).home+(x.bad||0);if(h<x.qty)return toast("Bu buyum allaqachon boshqaga berilgan, qaytarishni bekor qilib bo'lmaydi.")}
+  ask("Shu yozuv o'chirilsinmi? Hisob qayta chiqadi.","O'chirish",()=>{a.splice(+i,1);save();draw()})},
+delR(id){const r=rid(id);ask(`${r.name}: butun yozuv, to'lovlari bilan o'chirilsinmi? Hisobotdan ham chiqib ketadi.`,"O'chirish",()=>{(r.photos||[]).forEach(f=>delPhoto(f.id));S.rentals=S.rentals.filter(x=>x.id!=id);save();pop()})},
+call(v){N?N.call(v):copy(v)},
+sms1(id){const r=rid(id),t=smsText(r,Date.now());if(!N)return copy(t);if(!N.hasSms())return N.askSms();ask(`${r.phone} raqamiga ketadi: "${t}"`,'Yuborish',()=>toast(N.sendSms(r.id+'_q'+Date.now(),r.phone,t)?'SMS yuborilyapti.':'SMS ketmadi.'))},
+chek(id){share(chek(rid(id)))},shareRep(){share(repText())},
+printRep(){$('print').innerHTML=`<h1>${esc(S.set.shop||'Ijara daftari')}</h1><p>Hisobot, ${dt(Date.now())}</p>`+rep();N.print('Ijara hisoboti '+ds(Date.now()))},
+perm(){N.askSms()},
+saveSet(){Object.assign(S.set,{shop:$('s-shop').value.trim(),tel:$('s-tel').value.trim(),first:$('s-first').checked,mode:$('s-soat').checked?'soat':'kun',fri:$('s-fri').checked,time:$('s-time').value||'09:00',tpl:$('s-tpl').value.trim()||empty().set.tpl});save();pop();toast('Saqlandi.')},
+newBook(){if(!S.items.length)return toast('Avval buyum kiriting.');push('bookForm')},editBook(v){push('bookForm',v)},booking(v){push('booking',v)},giveBook(v){push('give',null,'b:'+v)},
+saveBook(id,_,force){const old=S.bookings.find(b=>b.id==id),b={id:id||uid(),at:old?old.at:Date.now(),name:$('k-name').value.trim(),phone:phone($('k-phone').value),from:$('k-from').value,to:$('k-to').value,pay:num($('k-pay').value),note:$('k-note').value.trim(),lines:[]};let few='';
+  document.querySelectorAll('.pick[data-i]').forEach(p=>{const n=num(p.querySelector('.qt').value);if(n){b.lines.push({item:p.dataset.i,qty:n});if(n>+p.dataset.f)few=`${iname(p.dataset.i)}: shu kunlarga ${Math.max(0,p.dataset.f)} ta bo'sh, ${n} ta bron qilinyapti.`}});
+  if(!b.name)return toast('Kim olishini yozing.');if(b.phone.replace(/\D/g,'').length<7)return toast('Telefon raqamini yozing.');if(!b.from||!b.to||b.to<b.from)return toast('Bron kunlarini tekshiring.');if(b.to<ds(Date.now()))return toast("Bu kunlar o'tib ketgan.");if(!b.lines.length)return toast('Buyumni tanlang.');
+  if(few&&!force)return ask(few+' Baribir saqlansinmi?','Saqlash',()=>A.saveBook(id,_,true));
+  if(old)S.bookings[S.bookings.indexOf(old)]=b;else S.bookings.push(b);save();flt='book';pop();toast('Bron saqlandi.')},
+delBook(id){const b=S.bookings.find(x=>x.id==id);ask(`${b.name} broni bekor qilinsinmi?${b.pay?` Avans ${fm(b.pay)} so'm mijozga qaytarilgan deb hisoblanadi.`:''}`,'Bekor qilish',()=>{S.bookings=S.bookings.filter(x=>x.id!=id);save();pop()})},
+photo(v){const[r,p]=v.split('|'),f=rid(r).photos.find(x=>x.id==p);$('view').innerHTML=`<p>${f.k=='ol'?'Berganda':'Qaytganda'}, ${dt(f.at)}</p><img id="vi" alt="Buyum holati"><div class="row">${btn('closeView','Yopish')}${btn('delPhoto',"O'chirish",'bad',v)}</div>`;$('view').style.display='grid';getPhoto(p).then(u=>{if(u&&$('vi'))$('vi').src=u;else toast('Rasm bu telefonda topilmadi. Internetni tekshiring.')})},
+closeView(){$('view').style.display='none';$('view').innerHTML=''},
+delPhoto(v){const[r,p]=v.split('|');ask("Rasm o'chirilsinmi?","O'chirish",()=>{const x=rid(r);x.photos=x.photos.filter(f=>f.id!=p);delPhoto(p);A.closeView();save();draw()})},
+newPin(){push('pin')},noPin(){ask('PIN kod olib tashlansinmi?','Olib tashlash',()=>{dev.pin='';devSave();draw()})},
+savePin(){const a=$('n-1').value;if(!/^\d{4}$/.test(a))return toast("4 ta raqam yozing.");if(a!=$('n-2').value)return toast('Ikkalasi bir xil emas.');dev.pin=a;devSave();pop();toast("PIN qo'yildi.")},
+key(v){if(v=='x')pinIn=pinIn.slice(0,-1);else if(pinIn.length<4)pinIn+=v;if(pinIn.length==4){if(pinIn==dev.pin)return unlock();pinIn='';toast("PIN noto'g'ri.")}dots()},
+forgot(){N?N.unlock():ask("Sinov sahifasida PIN shunchaki olib tashlanadi.",'Olib tashlash',()=>{dev.pin='';devSave();unlock()})},
+cloud(){push('cloud')},signup(){auth('signUp')},signin(){auth('signInWithPassword')},syncNow(){sync()},
+logout(){ask("Akkauntdan chiqilsinmi? Daftar bu telefonda qoladi, lekin boshqa telefon bilan yangilanmaydi.",'Chiqish',()=>{delete dev.cloud;dev.base={};dev.rev='';dev.sms=true;devSave();sendPlan();draw()})},
+exp(){const s=JSON.stringify(S);N?N.exportFile('ijara-zaxira-'+ds(Date.now())+'.json',s):copy(s)},
+wipe(){ask("Hamma buyum, mijoz va hisoblar o'chadi"+(dev.cloud?", bulutdan va boshqa telefondan ham":"")+". Davom etasizmi?","O'chirish",()=>{S=empty();broken=false;save();stack=[];tab='ijara';draw(1)})}
+};
+function stepq(b,d){const p=b.closest('.pick'),e=p.querySelector('.qt');e.value=Math.max(+p.dataset.min,Math.min(+p.dataset.max,num(e.value)+d));live()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(gone()){stack=[];draw(1);return toast("Bu yozuv boshqa telefonda o'chirilgan.")}A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.n!==undefined&&t.value){const n=num(t.value);t.value=t.value.replace(/\D/g,'')===''?'':fm(n)}
+  if(t.id=='q'){q=t.value.trim();$('rl').innerHTML=rlist();return}
+  if(t.id=='g-name'||t.id=='k-name'){const c=clients().find(x=>x.name==t.value),f=$(t.id[0]+'-phone');if(c&&!f.value)f.value=c.phone}
+  if(t.id!='g-od'&&t.id!='imp')live()});
+document.addEventListener('focusin',e=>{if(e.target.matches('.qt,.rq,.rb'))e.target.select()});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id=='g-od'&&t.value){if(![...document.querySelectorAll('.od')].some(b=>b.dataset.v==t.value))$('g-ods').insertAdjacentHTML('beforeend',odc(t.value));t.value='';live()}
+  if(t.id=='c-sms'){dev.sms=t.checked;devSave();sendPlan();toast(dev.sms?'SMS shu telefondan ketadi.':'Bu telefondan SMS ketmaydi.')}
+  if(t.dataset.cam&&t.files[0]){const[k,id]=t.dataset.cam.split('|'),f=t.files[0];t.value='';addPhoto(id,k,f)}
+  if(t.id=='imp'&&t.files[0]){const f=t.files[0];t.value='';f.text().then(x=>{const o=parse(x);if(!o)return toast('Bu fayl ijara zaxirasi emas.');ask(`Zaxirada ${o.items.length} xil buyum, ${o.rentals.length} ta ijara bor. Hozirgi daftar o'rniga qo'yilsinmi?`,'Tiklash',()=>{S=o;broken=false;save();stack=[];tab='ijara';draw(1);toast('Tiklandi.')})},()=>toast("Fayl o'qilmadi."))}});
+window.onNative=k=>{if(k=='unlock'){dev.pin='';devSave();unlock();toast("PIN olib tashlandi. Sozlamalardan yangisini qo'ying.")}if(k=='nolock')toast("Telefonda quluf yo'q, shu sabab PIN'ni bu yo'l bilan ochib bo'lmaydi.");if(k=='sms'){if(N.hasSms())sendPlan();else toast("SMS ruxsati berilmadi. Eslatma ketmaydi.");if(stack.at(-1)?.v=='set')draw()}if(k=='saved')toast('Zaxira saqlandi.');if(k=='err')toast('Fayl saqlanmadi.')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else{if(dev.pin&&Date.now()-hid>12e4)lock();sendPlan();sync();if(calm())draw()}});
+/* ---------- Rasm ---------- */
+const mem={};
+function getPhoto(id){let b='';try{b=N?N.photoGet(id):mem[id]||localStorage.getItem(KEY+'-r-'+id)||''}catch(e){}
+  if(b||!N||!dev.cloud)return Promise.resolve(b&&'data:image/jpeg;base64,'+b);
+  return api('GET','photos/'+id).then(r=>{if(r.st!=200||!r.v)return'';N.photoSave(id,r.v);return'data:image/jpeg;base64,'+r.v}).catch(()=>'')}
+function delPhoto(id){try{N?N.photoDel(id):localStorage.removeItem(KEY+'-r-'+id)}catch(e){}delete mem[id];if(dev.cloud){dev.up=(dev.up||[]).filter(x=>x!=id);dev.del=[...(dev.del||[]),id];devSave()}}
+function addPhoto(rec,k,file){const u=URL.createObjectURL(file),im=new Image();
+  im.onerror=()=>toast("Rasm o'qilmadi.");
+  im.onload=()=>{const z=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*z;c.height=im.height*z;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    const b=c.toDataURL('image/jpeg',.65).split(',')[1],id=uid(),r=rid(rec);if(!r)return;
+    if(N){if(!N.photoSave(id,b))return toast('Rasm saqlanmadi. Telefon xotirasini tekshiring.')}else{mem[id]=b;try{localStorage.setItem(KEY+'-r-'+id,b)}catch(e){}}
+    (r.photos??=[]).push({id,at:Date.now(),k});if(dev.cloud){dev.up=[...(dev.up||[]),id];devSave()}save();if(calm())draw();toast('Rasm saqlandi.')};im.src=u}
+/* ---------- PIN ---------- */
+let pinIn='',hid=Date.now();
+const dots=()=>$('dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<pinIn.length?'f':''}"></i>`).join('');
+function lock(){pinIn='';$('lock').innerHTML=`<div><h1>PIN kodni kiriting</h1><div id="dots"></div></div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>btn('key',n,'',n)).join('')}<span></span>${btn('key',0,'','0')}<button data-a="key" data-v="x" aria-label="O'chirish">⌫</button></div>${btn('forgot','Esdan chiqdi')}`;$('lock').style.display='grid';dots()}
+const unlock=()=>{pinIn='';$('lock').style.display='none'};
+/* ---------- Bulut (Firebase) ---------- */
+const FB=window.FB||{};
+const calm=()=>!stack.length||['rental','item','client','booking'].includes(stack.at(-1).v);
+// Ochiq turgan ekran yozuvi boshqa telefonda o'chirilganmi
+const gone=()=>{const c=stack.at(-1);if(!c||!c.id||c.v=='client')return false;const L=['item','itemForm','buy','loss'].includes(c.v)?S.items:['booking','bookForm'].includes(c.v)?S.bookings:S.rentals;return!L.some(x=>x.id==c.id)};
+const waits={};let hn=0,syncing=false,again=false,cloudErr='';
+const http=(m,url,h={},body='')=>new Promise(ok=>{const id='h'+(++hn);waits[id]=ok;N.http(id,m,url,JSON.stringify(h),body)});
+window.onHttp=(id,st,etag,body)=>{const f=waits[id];delete waits[id];let v=null;try{v=JSON.parse(body)}catch(e){}f&&f({st,etag,v})};
+async function token(){const c=dev.cloud;if(c.tok&&c.exp>Date.now()+6e4)return c.tok;
+  const r=await http('POST','https://securetoken.googleapis.com/v1/token?key='+FB.apiKey,{'Content-Type':'application/x-www-form-urlencoded'},'grant_type=refresh_token&refresh_token='+encodeURIComponent(c.rt));
+  if(r.st!=200)throw r.st?'login':'net';c.tok=r.v.id_token;c.rt=r.v.refresh_token;c.exp=Date.now()+r.v.expires_in*1000;devSave();return c.tok}
+async function api(m,path,val,h){const c=dev.cloud;return http(m,FB.databaseURL.replace(/\/$/,'')+'/shops/'+c.uid+'/'+path+'.json?auth='+await token(),h,val===undefined?'':JSON.stringify(val))}
+const recs=()=>{const o={set:JSON.stringify(S.set)};for(const[k,L]of[['i_',S.items],['r_',S.rentals],['b_',S.bookings]])for(const x of L)o[k+x.id]=JSON.stringify(x);return o};
+function setRecs(o){const get=(p,L)=>{const m={};for(const k in o)if(k.startsWith(p)&&o[k])m[k.slice(2)]=JSON.parse(o[k]);const out=L.filter(x=>m[x.id]).map(x=>m[x.id]),have=new Set(out.map(x=>x.id));return[...out,...Object.values(m).filter(x=>!have.has(x.id)).sort((a,b)=>(a.buys?.[0]?.at||0)-(b.buys?.[0]?.at||0))]};
+  S.items=get('i_',S.items);S.rentals=get('r_',S.rentals);S.bookings=get('b_',S.bookings);if(o.set)S.set={...empty().set,...JSON.parse(o.set)}}
+// Uch tomonlama birlashtirish: oxirgi umumiy holat b, bu telefon l, bulut r
+function merge3(b,l,r){const J=JSON.stringify,o={};b=b||{};
+  for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const B=b[k],L=l[k],R=r[k];
+    if(k=='lines'){const f=(a,i)=>(a||[]).find(x=>x.item==i);o[k]=[...new Set([...(R||[]),...(L||[])].map(x=>x.item))].map(i=>{const x=f(B,i),y=f(L,i),z=f(R,i);return y&&z?merge3(x,y,z):!x||J(y||z)!=J(x)?y||z:null}).filter(Boolean)}
+    else if(Array.isArray(L)&&Array.isArray(R)){const bs=new Set((B||[]).map(J)),ls=new Set(L.map(J)),rs=new Set(R.map(J));o[k]=[...R.filter(x=>ls.has(J(x))||!bs.has(J(x))),...L.filter(x=>!rs.has(J(x))&&!bs.has(J(x)))]}
+    else{const v=J(L)!==J(B)?L:R;if(v!==undefined)o[k]=v}}
+  return o}
+const cst=()=>cloudErr=='login'?'Kirish muddati tugagan. Chiqib, qayta kiring.':cloudErr=='rules'?"Firebase qoidalari ruxsat bermadi.":cloudErr?"Internet yo'q. O'zgarishlar telefonda turibdi, internet kelganda ketadi.":dev.last?'Oxirgi yangilanish: '+dt(dev.last):'Ulanmoqda';
+async function sync(){
+  if(!N||!dev.cloud||broken)return;if(syncing){again=true;return}syncing=true;again=false;const c=dev.cloud;
+  try{
+    let rv=await api('GET','rev');if(!rv.st)throw'net';if(rv.st!=200)throw'rules';
+    const base=dev.base||(dev.base={}),now0=recs(),dirty=Object.keys({...base,...now0}).some(k=>base[k]!==now0[k]);
+    if(dirty||(rv.v||'')!==(dev.rev||'')||!dev.rev){
+      const g=await api('GET','rec',undefined,{'X-Firebase-ETag':'true'});if(g.st!=200)throw g.st?'rules':'net';if(dev.cloud!==c)return;
+      const R=g.v||{},L=recs(),B=dev.base,out={},push=[];let changed=false;
+      for(const k of new Set([...Object.keys(R),...Object.keys(L),...Object.keys(B)])){const b=B[k],l=L[k],r=R[k];let v;
+        if(r===b)v=l;else if(l===b||l===r||(k=='set'&&!b))v=r;else if(!l||!r)v=l||r;else v=JSON.stringify(merge3(b&&JSON.parse(b),JSON.parse(l),JSON.parse(r)));
+        if(v)out[k]=v;if(v!==l)changed=true;if(v!==r)push.push([k,v])}
+      if(changed){setRecs(out);N.save(JSON.stringify(S));sendPlan();if(gone()){stack=[];draw(1)}else if(calm()&&!askCb)draw()}
+      dev.base={...R};dev.rev=rv.v||'';devSave();
+      if(push.length){
+        if(!g.v){const o=Object.fromEntries(push.filter(x=>x[1])),w=await api('PUT','rec',o,{'if-match':g.etag});if(w.st==412)again=true;else if(w.st!=200)throw w.st?'rules':'net';else dev.base=o}
+        else for(const[k,v]of push){const e=await api('GET','rec/'+k,undefined,{'X-Firebase-ETag':'true'});if(e.st!=200)throw e.st?'rules':'net';if((e.v??undefined)!==R[k]){again=true;continue}
+          const w=await api('PUT','rec/'+k,v??null,{'if-match':e.etag});if(w.st==412){again=true;continue}if(w.st!=200)throw w.st?'rules':'net';if(v)dev.base[k]=v;else delete dev.base[k]}
+        const w=await api('PUT','rev',uid());if(w.st!=200)throw'net';devSave();again=true}
+    }
+    const td=ds(Date.now());if(!again&&(dev.dirty||dev.planDay!=td)){const p=JSON.stringify(plan(30)),w=p===dev.planned?{st:200}:await api('PUT','plan',p);if(w.st!=200)throw'net';dev.planned=p;dev.planDay=td;if(p===JSON.stringify(plan(30))&&!again)dev.dirty=false}
+    while(dev.up?.length){const id=dev.up[0],b=N.photoGet(id);if(b){const w=await api('PUT','photos/'+id,b);if(w.st!=200)throw'net'}dev.up=dev.up.filter(x=>x!=id);devSave()}
+    while(dev.del?.length){const id=dev.del[0],w=await api('PUT','photos/'+id,null);if(w.st!=200)throw'net';dev.del=dev.del.filter(x=>x!=id);devSave()}
+    cloudErr='';dev.last=Date.now();devSave();
+  }catch(e){cloudErr=typeof e=='string'?e:'net';again=false}
+  finally{syncing=false}
+  if($('c-st'))$('c-st').textContent=cst();
+  if(again)return sync();
+}
+async function auth(kind){
+  const email=$('c-mail').value.trim(),password=$('c-pass').value;if(!email||password.length<6)return toast('Email va kamida 6 belgili parol yozing.');toast('Ulanmoqda...');
+  const r=await http('POST',`https://identitytoolkit.googleapis.com/v1/accounts:${kind}?key=${FB.apiKey}`,{'Content-Type':'application/json'},JSON.stringify({email,password,returnSecureToken:true}));
+  if(r.st!=200){const m=r.v?.error?.message||'';return toast(!r.st?"Internet yo'q.":m.startsWith('EMAIL_EXISTS')?"Bu email bilan akkaunt bor, 'Bor akkauntga kirish'ni bosing.":/INVALID|NOT_FOUND/.test(m)?"Email yoki parol noto'g'ri.":/NOT_ALLOWED|CONFIGURATION/.test(m)?'Firebase\'da Email/Password kirish yoqilmagan.':'Kirib bo\'lmadi: '+m)}
+  const c={email,uid:r.v.localId,rt:r.v.refreshToken,tok:r.v.idToken,exp:Date.now()+r.v.expiresIn*1000,key:FB.apiKey,db:FB.databaseURL.replace(/\/$/,'')};
+  dev.cloud=c;let g;try{g=await api('GET','rec')}catch(e){g={st:0}}delete dev.cloud;
+  if(g.st!=200)return toast(g.st?'Firebase qoidalari ruxsat bermadi.':"Internet yo'q.");
+  const go=()=>{dev.cloud=c;dev.base={};dev.rev='';dev.planned='';dev.planDay='';dev.dirty=!g.v;dev.last=0;if(g.v){S=empty();dev.sms=false;dev.up=[]}else dev.up=S.rentals.flatMap(x=>(x.photos||[]).map(f=>f.id));dev.del=[];devSave();N.save(JSON.stringify(S));sendPlan();stack=[{v:'set'}];draw(1);sync();toast(g.v?'Ulandi. SMS eslatma bu telefonda o\'chiq.':'Ulandi.')};
+  if(g.v&&(S.items.length||S.rentals.length))ask("Bulutda daftar bor. Bu telefondagi daftar o'rniga bulutdagisi qo'yiladi. Davom etasizmi?",'Davom etish',go);else go();
+}
+load();draw();if(broken)toast("Daftar fayli o'qilmadi. Sozlamalardan zaxirani tiklang.");else sendPlan();
+if(dev.pin)lock();sync();setInterval(()=>{if(!document.hidden)sync()},20000);
+</script></body></html>
